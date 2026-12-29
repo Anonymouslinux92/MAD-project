@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../models/customer.dart';
-
+import '../../data.dart';
 class PaymentScreen extends StatefulWidget {
   final Customer customer;
   const PaymentScreen({super.key, required this.customer});
@@ -30,6 +30,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
           ListTile(
             title: Text(widget.customer.name),
             subtitle: Text(widget.customer.phone),
+          ),
+                    ListTile(
+            title: const Text('Total Amount'),
+            trailing: Text(
+              'Rs. ${cart.fold<double>(0, (sum, c) => sum + c.product.price * c.quantity).toStringAsFixed(0)}',
+            ),
           ),
           const Divider(),
           for (final method in methods)
