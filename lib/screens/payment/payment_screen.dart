@@ -39,7 +39,10 @@ class _PaymentScreenState extends State<PaymentScreen> {
         ),
       ),
     );
-
+    if (!receipts.contains(receipt)) {
+      receipts.add(receipt);
+    }
+    cart.clear();
     Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => ReceiptScreen(receipt: receipt)),
